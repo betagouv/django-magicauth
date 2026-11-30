@@ -32,6 +32,12 @@ def test_posting_email_for_valid_existing_user_sends_email(client):
     assert len(mail.outbox) == 1
 
 
+def test_posting_emails_send_email_to_dababase_email_not_submitted_email(client):
+    factories.UserFactory(email="UserEmailInDatabase@example.com")
+    post_email(client, "useremailindatabase@example.com")
+    assert mail.outbox[0].to == ["UserEmailInDatabase@example.com"]
+
+
 def test_posting_email_sends_email_with_redirection_to_default(client):
     user = factories.UserFactory()
     post_email(client, user.email)
