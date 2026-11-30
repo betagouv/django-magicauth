@@ -75,4 +75,6 @@ class SendTokenMixin(object):
     def send_token(self, user_email, extra_context=None):
         user = self.get_user_from_email(user_email)
         token = self.create_token(user)
-        self.send_email(user, user_email, token, extra_context)
+        # we use the email in database and not the submitted email.
+        database_email = getattr(user, magicauth_settings.EMAIL_FIELD)
+        self.send_email(user, database_email, token, extra_context)
