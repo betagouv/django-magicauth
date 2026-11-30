@@ -1,6 +1,6 @@
 [project]
 name = "django-magicauth"
-version = "1.0.2"
+version = "1.0.3"
 description = "Password-less authentication: login by clicking on a magic link received by email."
 classifiers = [
     "Environment :: Web Environment",
